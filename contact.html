@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contact - Door & Decor Craft</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="assets/css/styles.css" rel="stylesheet">
+  <style>
+    .contact-section {
+      padding: 60px 0;
+      background: #f8f9fa;
+    }
+    .contact-section h2 {
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+    .contact-section p {
+      margin-bottom: 30px;
+      color: #555;
+    }
+    .form-control, .btn {
+      border-radius: 8px;
+    }
+    .feature-card img {
+      border-radius: 10px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .feature-card img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    }
+    footer {
+      background-color: #111;
+      color: #ccc;
+      padding: 40px 0;
+    }
+    footer h5 {
+      color: #fff;
+      margin-bottom: 15px;
+    }
+    footer a {
+      color: #ffc107;
+      text-decoration: none;
+    }
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-black sticky-top shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="index.html">Door & Decor Craft</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarContent">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="products.html">Products</a></li>
+        <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+        <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        <li class="nav-item"><a class="nav-link active text-warning" href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Contact Section -->
+<section class="contact-section">
+  <div class="container">
+    <div class="row align-items-center">
+      <!-- Contact Form -->
+      <div class="col-md-6 mb-4">
+        <h2>Get in Touch</h2>
+        <p>We’d love to hear from you! Fill out the form below and we’ll get back to you soon.</p>
+        <form>
+          <div class="mb-3">
+            <input type="text" class="form-control" placeholder="Your Name" required>
+          </div>
+          <div class="mb-3">
+            <input type="email" class="form-control" placeholder="Your Email" required>
+          </div>
+          <div class="mb-3">
+            <textarea class="form-control" rows="5" placeholder="Your Message" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-warning w-100">Send Message</button>
+        </form>
+      </div>
+      <!-- Map -->
+      <div class="col-md-6">
+        <iframe 
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3312.520884944392!2d73.0551!3d33.6844!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x38df954f9d12b12b%3A0x6c6f8d23cd9fbb0a!2sRawat%2C%20Islamabad!5e0!3m2!1sen!2s!4v1690000000000!5m2!1sen!2s" 
+          width="100%" height="400" style="border:0; border-radius: 12px;" allowfullscreen="google map" loading="lazy">
+        </iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="container">
+    <div class="row">
+      <div class="col-md-4">
+        <h5>Door & Decor Craft</h5>
+        <p>We design premium quality doors and decor to make your home stylish, secure, and elegant.</p>
+      </div>
+      <div class="col-md-4">
+        <h5>Quick Links</h5>
+        <ul class="list-unstyled">
+          <li><a href="products.html">Products</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="col-md-4">
+        <h5>Contact Info</h5>
+        <p>Email: foordecorecraft@gmail.com </p>
+        <p>Phone: +92 323 123 6789</p>
+        <p>Address: Rawat, Islamabad / Muzaffarabad AJK</p>
+        <!-- Social Icons -->
+        <div class="mt-3">
+          <a href="https://wa.me/923231236789" target="_blank" class="me-3 text-success fs-4">
+            <i class="bi bi-whatsapp"></i>
+          </a>
+          <a href="https://facebook.com/doordecorcraft" target="_blank" class="text-primary fs-4">
+            <i class="bi bi-facebook"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="text-center mt-3">
+      <p class="mb-0">&copy; <span id="year"></span> Door & Decor Craft. All Rights Reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+
+

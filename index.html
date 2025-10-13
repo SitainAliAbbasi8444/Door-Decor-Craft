@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore premium doors and decor at Door & Decor Craft, offering elegant designs and superior craftsmanship.">
+  <meta name="keywords" content="doors, decor, home design, wooden doors, modern doors">
+  <title>Door & Decor Craft</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f8f9fa;
+      color: #333;
+      scroll-behavior: smooth;
+    }
+
+    /* Navbar */
+    .navbar {
+      background: linear-gradient(90deg, #2c3e50, #4b6cb7);
+      padding: 1rem 0;
+    }
+    .navbar-brand, .nav-link { color: #fff !important; font-weight: 500; }
+    .nav-link:hover, .nav-link.active { color: #f1c40f !important; }
+
+    
+
+    /* Cards Section */
+    .featured-section { padding: 80px 0; background: #fff; }
+    .featured-section h2 {
+      font-weight: 700; text-align: center; color: #2c3e50;
+      margin-bottom: 2rem;
+    }
+    .featured-section h2::after {
+      content: ""; width: 60px; height: 4px; background: #f1c40f;
+      display: block; margin: 10px auto;
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+    }
+    .feature-card {
+      perspective: 1000px;
+      transition: transform 0.3s ease;
+    }
+    .feature-card:hover {
+      transform: scale(1.05);
+    }
+    .feature-card-inner {
+      position: relative;
+      width: 100%; height: 350px;
+      transition: transform 0.6s;
+      transform-style: preserve-3d;
+    }
+    .feature-card:hover .feature-card-inner {
+      transform: rotateY(180deg);
+    }
+    .feature-card-front, .feature-card-back {
+      position: absolute;
+      width: 100%; height: 100%;
+      backface-visibility: hidden;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    }
+    .feature-card-front img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+    }
+    .feature-card-back {
+      background: #2c3e50;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      transform: rotateY(180deg);
+    }
+
+    /* Footer */
+    footer {
+      background: linear-gradient(90deg, #2c3e50, #4b6cb7);
+      color: #fff; padding: 40px 0 20px; font-size: 15px;
+    }
+    footer h5 { color: #f1c40f; font-weight: 600; }
+    footer a { color: #ddd; text-decoration: none; }
+    footer a:hover { color: #f1c40f; }
+    footer .bi { font-size: 1.5rem; margin: 0 10px; transition: all 0.3s ease; }
+    footer .bi:hover { transform: scale(1.2); color: #f1c40f; }
+   .hero {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.slider {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transform-style: preserve-3d;
+  animation: rotate 15s infinite linear;
+}
+
+.slide {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+
+.slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+/* Position each image around a 3D circle */
+.slide:nth-child(1) { transform: rotateY(0deg) translateZ(800px); }
+.slide:nth-child(2) { transform: rotateY(120deg) translateZ(800px); }
+.slide:nth-child(3) { transform: rotateY(240deg) translateZ(800px); }
+
+@keyframes rotate {
+  from { transform: rotateY(0deg); }
+  to { transform: rotateY(360deg); }
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.4);
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  color: #fff;
+}
+
+
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="#">Door & Decor Craft</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon bg-light"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="products.html">Products</a></li>
+          <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+          <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+<!-- Hero Section with 3D Moving Images -->
+<section class="hero">
+  <div class="slider">
+    <div class="slide"><img src="654221.jpg" alt="Hero 1"></div>
+    <div class="slide"><img src="896532.jpg" alt="Hero 2"></div>
+    <div class="slide"><img src="5432244.jpg" alt="Hero 3"></div>
+  </div>
+
+  <div class="hero-overlay"></div>
+  <div class="hero-content" data-aos="fade-up">
+    <h1 class="display-3 fw-bold">Welcome to Door & Decor Craft</h1>
+    <p class="lead">Elegant designs, premium craftsmanship</p>
+    <a href="#collection" class="btn btn-primary btn-lg mt-3">Explore More</a>
+  </div>
+</section>
+
+
+
+
+  <!-- Cards Section with 6 Reordered Cards and Sliding Animations -->
+  <section id="collection" class="featured-section">
+    <div class="container">
+      <h2 data-aos="fade-up">Our Door Collection</h2>
+      <div class="card-grid">
+        <!-- Card 1: Designer Door (Moved to First) -->
+        <div class="feature-card" data-aos="slide-right" data-aos-delay="100">
+          <div class="feature-card-inner">
+            <div class="feature-card-front">
+              <img src="899000.jpeg" alt="Designer Door for luxury interiors">
+            </div>
+            <div class="feature-card-back">
+              <h5>Designer Door</h5>
+              <p>Luxury crafted for modern interiors.</p>
+              <button class="btn btn-light btn-sm" data-bs-toggle="modal" data-bs-target="#doorModal" onclick="showDoorDetails('Designer Door', 'Luxury crafted for modern interiors. Unique patterns and finishes.', 'door 5.jpeg')">View Details</button>
+            </div>
+          </div>
+        </div>
+        <!-- Card 2: Modern Panel Door -->
+        <div class="feature-card" data-aos="slide-left" data-aos-delay="200">
+          <div class="feature-card-inner">
+            <div class="feature-card-front">
+              <img src="`12333.jpg" alt="Modern Panel Door with sleek design">
+            </div>
+            <div class="feature-card-back">
+              <h5>Modern Panel Door</h5>
+              <p>Perfect blend of design & strength.</p>
+              <button class="btn btn-light btn-sm" data-bs-toggle="modal" data-bs-target="#doorModal" onclick="showDoorDetails('Modern Panel Door', 'Perfect blend of design & strength. Ideal for contemporary homes.', 'door 4.jpeg')">View Details</button>
+            </div>
+          </div>
+        </div>
+        <!-- Card 3: Glass Panel Door -->
+        <div class="feature-card" data-aos="slide-right" data-aos-delay="300">
+          <div class="feature-card-inner">
+            <div class="feature-card-front">
+              <img src="5432244.jpg" alt="Glass Panel Door for elegant transparency">
+            </div>
+            <div class="feature-card-back">
+              <h5>Glass Panel Door</h5>
+              <p>Elegant transparency for modern homes.</p>
+              <button class="btn btn-light btn-sm" data-bs-toggle="modal" data-bs-target="#doorModal" onclick="showDoorDetails('Glass Panel Door', 'Elegant transparency for modern homes. Features tempered glass.', 'door 3.jpeg')">View Details</button>
+            </div>
+          </div>
+        </div>
+        <!-- Card 4: Steel Security Door -->
+        <div class="feature-card" data-aos="slide-left" data-aos-delay="400">
+          <div class="feature-card-inner">
+            <div class="feature-card-front">
+              <img src="75432.jpg" alt="Steel Security Door for maximum safety">
+            </div>
+            <div class="feature-card-back">
+              <h5>Steel Security Door</h5>
+              <p>Maximum safety with modern look.</p>
+              <button class="btn btn-light btn-sm" data-bs-toggle="modal" data-bs-target="#doorModal" onclick="showDoorDetails('Steel Security Door', 'Maximum safety with modern look. Built with reinforced steel.', 'door 2.jpeg')">View Details</button>
+            </div>
+          </div>
+        </div>
+        <!-- Card 5: Rustic Wooden Door -->
+        <div class="feature-card" data-aos="slide-right" data-aos-delay="500">
+          <div class="feature-card-inner">
+            <div class="feature-card-front">
+              <img src="door 6.jpeg" alt="Rustic Wooden Door with natural look">
+            </div>
+            <div class="feature-card-back">
+              <h5>Rustic Wooden Door</h5>
+              <p>Natural look with a strong build.</p>
+              <button class="btn btn-light btn-sm" data-bs-toggle="modal" data-bs-target="#doorModal" onclick="showDoorDetails('Rustic Wooden Door', 'Natural look with a strong build. Crafted from reclaimed wood.', 'door 6.jpeg')">View Details</button>
+            </div>
+          </div>
+        </div>
+        <!-- Card 6: Classic Wooden Door (Moved to Last) -->
+        <div class="feature-card" data-aos="slide-left" data-aos-delay="600">
+          <div class="feature-card-inner">
+            <div class="feature-card-front">
+              <img src="door 1.jpeg" alt="Classic Wooden Door with intricate carvings">
+            </div>
+            <div class="feature-card-back">
+              <h5>Classic Wooden Door</h5>
+              <p>Traditional style with modern durability.</p>
+              <button class="btn btn-light btn-sm" data-bs-toggle="modal" data-bs-target="#doorModal" onclick="showDoorDetails('Classic Wooden Door', 'Traditional style with modern durability. Crafted from premium hardwood.', 'door 1.jpeg')">View Details</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="text-center mt-4">
+        <a href="products.html" class="btn btn-primary">View All Products</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modal for Door Details -->
+  <div class="modal fade" id="doorModal" tabindex="-1" aria-labelledby="doorModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="doorModalLabel">Door Details</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <img id="modalImage" src="" alt="Door Image" class="img-fluid mb-3">
+          <h5 id="modalTitle"></h5>
+          <p id="modalDescription"></p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+          <a href="contact.html" class="btn btn-primary">Inquire Now</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="row text-md-start text-center">
+        <div class="col-md-4" data-aos="fade-up">
+          <h5>Door & Decor Craft</h5>
+          <p>Premium quality doors and decor to make your home stylish, secure, and elegant.</p>
+        </div>
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+          <h5>Quick Links</h5>
+          <ul class="list-unstyled">
+            <li><a href="products.html">Products</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+          <h5>Contact Info</h5>
+          <p>Email: doordecorcraft@gmail.com</p>
+          <p>Phone: 0323 123 6789</p>
+          <p>Address: Islamabad Road, Muzaffarabad AJK</p>
+          <div class="mt-3">
+            <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+            <a href="#" aria-label="Twitter"><i class="bi bi-twitter"></i></a>
+            <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+             
+          <a href="https://wa.me/923231236789" > <i class="bi bi-whatsapp"></i></a>
+      
+        </div>
+      </div>
+      <div class="text-center mt-3">
+        <p class="mb-0">&copy; <span id="year"></span> Door & Decor Craft. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    // Initialize AOS
+    AOS.init({ duration: 800 });
+
+    // Update year in footer
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Modal content update
+    function showDoorDetails(title, description, image) {
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modalDescription").textContent = description;
+      document.getElementById("modalImage").src = image;
+    }
+  </script>
+</body>
+</html>
